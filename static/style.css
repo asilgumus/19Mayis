@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-image: url('/static/background.jpg'); /* Statik dosyaya işaret etmeli */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: #fff;
+}
+.upload-container {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    transition: transform 0.3s ease;
+}
+.upload-container:hover {
+    transform: translateY(-5px);
+}
+.upload-header .upload-icon {
+    font-size: 4em;
+    color: #fff;
+    margin-bottom: 15px;
+    display: block;
+    opacity: 0.8;
+}
+.upload-header h1 {
+    font-size: 2em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #fff;
+}
+.upload-header p {
+    font-size: 0.95em;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+}
+.form-area {
+    text-align: left;
+    margin-bottom: 20px; /* Buton ile arasına boşluk */
+    /* Sadece tek input grubu olduğu için belki padding azaltılabilir */
+    /* padding: 0 20px; */
+}
+.input-group {
+    margin-bottom: 20px; /* Tek input grubu olduğu için bu altta boşluk verir */
+}
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95em;
+}
+/* input[type="text"] ve textarea yerine select */
+.form-area select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+    appearance: none; /* Varsayılan tarayıcı görünümünü kaldır */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    /* Özel ok ikonunu ekle (beyaz renkli SVG base64) */
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20d%3D%22M287%2C114.7L159.4%2C242.3c-3.6%2C3.6-7.9%2C5.4-12.3%2C5.4s-8.7-1.8-12.3-5.4L5.4%2C114.7C1.8%2C111.1%2C0%2C106.8%2C0%2C102.4s1.8-8.7%2C5.4-12.3l10.9-10.9c3.6-3.6%2C7.8-5.4%2C12.3-5.4s8.7%2C1.8%2C12.3%2C5.4l118.8%2C118.7L251.1%2C79.2c3.6-3.6%2C7.9-5.4%2C12.3-5.4s8.7%2C1.8%2C12.3%2C5.4l10.9%2C10.9C294.2%2C85.9%2C295.9%2C94%2C292.4%2C102.4C295.9%2C102.4%2C290.6%2C111.1%2C287%2C114.7z%22%2F%3E%3C%2Fsvg%3E');
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%;
+    background-size: 12px auto;
+    padding-right: 35px; /* Ok ikonu için sağa boşluk */
+}
+
+.form-area select:focus {
+    border-color: rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Select içindeki option'lar için stil (tarayıcıya göre sınırlı destek) */
+.form-area select option {
+    background-color: rgba(40, 40, 40, 0.9); /* Arka plan rengi */
+    color: #fff; /* Yazı rengi */
+    padding: 10px; /* Boşluk */
+}
+/* Varsayılan (disabled) seçeneğin rengi */
+.form-area select option:disabled {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Görsel sonuç alanı stilleri */
+.image-result-container {
+    margin-top: 20px;
+    margin-bottom: 20px; /* Buton ile arasına boşluk */
+    text-align: center; /* Görseli ortala */
+    min-height: 50px; /* Görsel yüklenmeden önce yer tutması için */
+    display: none; /* Başlangıçta gizli */
+}
+
+#generatedImage {
+    max-width: 100%; /* Konteyner genişliğini aşma */
+    max-height: 300px; /* Maksimum yükseklik */
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: block; /* Ortalamak için block element yap */
+    margin: 0 auto; /* Görseli ortala */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Mesaj Alanı Stilleri - Mevcutlar yeniden kullanılıyor */
+.message-area {
+    margin-top: 20px;
+    min-height: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+    word-wrap: break-word;
+    text-align: left;
+}
+.message-area.success {
+    color: #e0f2fe;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-align: left; /* Başarı mesajını ortalamak isterseniz 'center' yapın */
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.message-area.success b {
+    display: block;
+    margin-bottom: 8px;
+    color: #fff;
+}
+.message-area.success pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 0;
+    font-family: inherit;
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #e0f2fe;
+}
+.message-area.error {
+    color: #fecaca;
+    font-size: 1em;
+    background-color: rgba(150, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 5px;
+    text-align: left;
+}
+.message-area.info {
+    color: #bfdbfe;
+    padding: 5px;
+    text-align: left;
+}
+
+
+/* Buton Stilleri */
+.upload-button { /* Sınıf adı aynı tutuldu ama işlevi "Yükle" değil "Oluştur" */
+    background: linear-gradient(to right, #ff8c00, #ff0080);
+    color: white;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 60%;
+    margin: 25px auto 0 auto; /* Üstteki öğeye (mesaj alanı veya görsel) biraz boşluk bırak */
+}
+.upload-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.upload-button:active:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 3px 10px rgba(0, 0, 0, 0.2);
+}
+.upload-button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}

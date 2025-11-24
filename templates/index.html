@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarihi Anı Görseli Oluşturucu</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="upload-container">
+<div class="upload-header">
+<i class="fas fa-landmark upload-icon"></i>
+<h1>Tarihi Anı Görseli Oluştur</h1>
+<p>Listeden bir anı seçin ve yapay zekanın görselini oluşturun.</p>
+</div>
+<div class="form-area">
+<!-- Tarih input grubu kaldırıldı -->
+<div class="input-group">
+<label for="eventSelect">Bir Anı Seçin:</label>
+<!-- id="eventDescription" yerine id="eventSelect" kullanıldı daha genel isim -->
+<select id="eventSelect" required>
+<option value="" disabled selected>Listeden Seçin</option> <!-- Varsayılan boş ve seçilemez seçenek -->
+<!-- Option value'ları backend'deki EVENT_PROMPTS anahtarlarıyla eşleşmeli -->
+<option value="samsuna_cikis">19 Mayıs 1919 - Samsun'a Çıkış</option>
+<option value="tbmm_acilis">23 Nisan 1920 - TBMM Açılışı</option>
+<option value="mayis_kutlamalari">19 Mayıs Kutlamaları</option>
+<option value="bayrak_toreni">Sabah Bayrak Töreni</option>
+<option value="genclik_kosusu">Gençlik Koşusu</option>
+<option value="halk_oyunlari">Geleneksel Halk Oyunları Gösterisi</option>
+<!-- Buraya backend'deki EVENT_PROMPTS'a eklediğiniz yeni olaylar için option ekleyin -->
+<!-- <option value="ankara_baskent">13 Ekim 1923 - Ankara'nın Başkent Oluşu</option> -->
+<!-- <option value="izmirin_kurtulusu">9 Eylül 1922 - İzmir'in Kurtuluşu</option> -->
+</select>
+</div>
+<!-- Olay textarea/select input grubu kaldırıldı, tek bir select var -->
+</div>
+
+<!-- Görselin gösterileceği alan -->
+<div class="image-result-container" id="imageResultContainer">
+<img id="generatedImage" src="#" alt="Oluşturulan Görsel" style="display: none;">
+</div>
+
+<!-- Mesaj alanı (başarısız durumlar için) -->
+<div class="message-area" id="messageArea">
+<!-- Mesajlar burada gösterilecek -->
+</div>
+
+<button type="button" id="submitButton" class="upload-button" disabled>
+<i class="fas fa-palette"></i> Görsel Oluştur
+</button>
+
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
